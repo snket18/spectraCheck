@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    color: #152421;
+    background-color: #f4f0e8;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f4f0e8;
+    color: #152421;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d6d3cd;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a8a29e;
+  }
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.num {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 400nm–700nm visible spectrum hairline */
+.spectrum-rule {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #4f46e5 0%,
+    #2563eb 22%,
+    #059669 48%,
+    #ca8a04 72%,
+    #dc2626 100%
+  );
+  opacity: 0.72;
+}
+
+/* Subtle laboratory paper grid */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(22, 48, 43, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 48, 43, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
