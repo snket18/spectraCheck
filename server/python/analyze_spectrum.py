@@ -134,7 +134,7 @@ def find_prominent_peaks(curve: np.ndarray, max_peaks: int = 2, min_dist: int = 
 def extract_spectrum(image_path: str):
     img = cv2.imread(image_path)
     if img is None:
-        raise ValueError(f"Could not read image: {image_path}")
+        raise ValueError("Unsupported image format. Please upload a JPEG or PNG photo.")
 
     h, w = img.shape[:2]
     max_dim = 1200
@@ -148,8 +148,9 @@ def extract_spectrum(image_path: str):
     v_ch = hsv[:, :, 2].astype(np.float32)
     chroma = (img.max(axis=2).astype(np.int16) - img.min(axis=2).astype(np.int16))
 
-    # Gate 1: Real optical-box spectra have a dark background (reject bright selfies/room photos)
-    if float(np.median(v_ch)) > 95.0 or float(np.mean(v_ch)) > 115.0:
+    # Gate 1: Reject very bright full-frame photos (room/selfies/screenshots),
+    # while allowing tightly cropped or brighter diffraction photos.
+    if float(np.median(v_ch)) > 145.0 and float(np.mean(v_ch)) > 155.0:
         raise ValueError(
             "Not a valid diffraction spectrum image. Please upload a dark-box rainbow spectrum photo."
         )
